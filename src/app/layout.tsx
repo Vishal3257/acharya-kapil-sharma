@@ -20,6 +20,8 @@ const notoDevanagari = Noto_Sans_Devanagari({
   display: "swap",
 });
 
+const LIVE_SITE_URL = "https://acharya-kapil-sharma-vdj2.vercel.app";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -27,7 +29,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
+  metadataBase: new URL(LIVE_SITE_URL),
   title: {
     default: `${siteConfig.name.hi} | माँ बगलामुखी पूजा एवं वैदिक हवन — नलखेड़ा`,
     template: `%s | ${siteConfig.name.hi}`,
@@ -52,11 +54,17 @@ export const metadata: Metadata = {
     title: `${siteConfig.name.hi} | माँ बगलामुखी वैदिक सेवा`,
     description:
       "बगलामुखी मंदिर, नलखेड़ा में वैदिक हवन, संकल्प एवं पूजा सेवाओं की संपूर्ण जानकारी।",
-    url: siteConfig.siteUrl,
+    url: LIVE_SITE_URL,
     siteName: siteConfig.name.en,
     images: [
       {
-        url: "/images/baglamukhi3.jpg",
+        url: `${LIVE_SITE_URL}/images/logo.png`,
+        width: 512,
+        height: 512,
+        alt: "Acharya Kapil Sharma Logo",
+      },
+      {
+        url: `${LIVE_SITE_URL}/images/baglamukhi3.jpg`,
         width: 1200,
         height: 630,
         alt: "Maa Baglamukhi Mandir Nalkheda",
@@ -64,6 +72,13 @@ export const metadata: Metadata = {
     ],
     locale: "hi_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name.hi} | माँ बगलामुखी वैदिक सेवा`,
+    description:
+      "बगलामुखी मंदिर, नलखेड़ा में वैदिक हवन, संकल्प एवं पूजा सेवाओं की संपूर्ण जानकारी।",
+    images: [`${LIVE_SITE_URL}/images/logo.png`],
   },
   robots: {
     index: true,
@@ -76,7 +91,7 @@ const jsonLd = {
   "@type": "LocalBusiness",
   name: siteConfig.name.en,
   alternateName: siteConfig.name.hi,
-  url: siteConfig.siteUrl,
+  url: LIVE_SITE_URL,
   telephone: `+91${siteConfig.phone}`,
   email: siteConfig.email,
   address: {
